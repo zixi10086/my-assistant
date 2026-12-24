@@ -33,8 +33,8 @@ def yuan(cents: int) -> str:
 def cmd_add(args, ledger: Ledger) -> int:
     if args.text:
         from ai_client import AIClient, AIUnavailable
-        client = AIClient.from_env()
         try:
+            client = AIClient.from_env()
             raw = client.extract(args.text, today=date.today().isoformat())
         except AIUnavailable as e:
             print(f"[提示] {e}\n请改用手动模式：add --payer 张三 --amount 86 --members 张三,李四,王五,赵六 --note 外卖")
